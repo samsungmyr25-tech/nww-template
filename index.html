@@ -1,0 +1,434 @@
+bash
+mkdir -p /mnt/user-data/outputs && cat > /mnt/user-data/outputs/index.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Syarikat Anda | Perkhidmatan Profesional</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #f0f0f0; overflow-x: hidden; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0a0a0a 0%, #111827 50%, #0a0a0a 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 2rem;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 50%, rgba(234,179,8,0.08) 0%, transparent 70%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(234,179,8,0.1);
+      border: 1px solid rgba(234,179,8,0.3);
+      color: #eab308;
+      padding: 0.3rem 1rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .hero-title span { color: #eab308; }
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: #9ca3af;
+      max-width: 540px;
+      line-height: 1.6;
+    }
+    .cta-row { margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: #eab308; color: #000;
+      padding: 0.9rem 2rem; border-radius: 8px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: all 0.2s;
+    }
+    .btn-primary:hover { background: #fde047; transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.2); color: #f0f0f0;
+      padding: 0.9rem 2rem; border-radius: 8px;
+      font-weight: 600; font-size: 1rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: #eab308; color: #eab308; }
+
+    /* STATS */
+    .stats-bar {
+      background: #111; border-top: 1px solid #1f2937; border-bottom: 1px solid #1f2937;
+      padding: 2rem 1.5rem;
+    }
+    .stat-item { text-align: center; }
+    .stat-num { font-size: 2rem; font-weight: 900; color: #eab308; }
+    .stat-label { font-size: 0.8rem; color: #6b7280; margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* SECTIONS */
+    section { padding: 5rem 1.5rem; }
+    .section-label {
+      color: #eab308; font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 800; line-height: 1.15; letter-spacing: -0.02em;
+    }
+    .section-sub { color: #9ca3af; margin-top: 1rem; max-width: 500px; line-height: 1.7; }
+
+    /* SERVICES */
+    .services-bg { background: #0d0d0d; }
+    .service-card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 12px; padding: 2rem;
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, #eab308, transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .service-card:hover { border-color: #374151; transform: translateY(-4px); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 48px; height: 48px; background: rgba(234,179,8,0.1);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.25rem;
+    }
+    .service-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .service-desc { color: #6b7280; font-size: 0.9rem; line-height: 1.6; }
+
+    /* WHY US */
+    .why-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .why-num {
+      font-size: 0.75rem; font-weight: 800; color: #eab308;
+      background: rgba(234,179,8,0.1); border-radius: 6px;
+      padding: 0.25rem 0.6rem; flex-shrink: 0; margin-top: 0.2rem;
+    }
+    .why-title { font-weight: 700; margin-bottom: 0.3rem; }
+    .why-desc { color: #6b7280; font-size: 0.9rem; line-height: 1.6; }
+
+    /* TESTIMONIALS */
+    .testi-bg { background: #0d0d0d; }
+    .testi-card {
+      background: #111827; border: 1px solid #1f2937;
+      border-radius: 12px; padding: 1.75rem;
+    }
+    .testi-quote { color: #d1d5db; line-height: 1.7; font-size: 0.95rem; }
+    .testi-name { font-weight: 700; margin-top: 1.25rem; }
+    .testi-role { color: #6b7280; font-size: 0.8rem; }
+    .stars { color: #eab308; margin-bottom: 0.75rem; font-size: 1rem; }
+
+    /* MAP */
+    .map-section { background: #0a0a0a; }
+    .map-wrap {
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid #1f2937;
+      height: 300px;
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; }
+
+    /* CTA BOTTOM */
+    .cta-bottom {
+      background: linear-gradient(135deg, #111827, #0a0a0a);
+      border-top: 1px solid #1f2937;
+      text-align: center; padding: 5rem 1.5rem;
+    }
+    .cta-bottom h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; }
+    .cta-bottom p { color: #9ca3af; margin-top: 1rem; }
+
+    /* WHATSAPP FLOAT */
+    .wa-float {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 999;
+      background: #25d366; color: white;
+      width: 58px; height: 58px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      text-decoration: none; font-size: 1.6rem;
+      transition: all 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+    .wa-pulse {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: #25d366; animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(10,10,10,0.8); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .nav-logo { font-weight: 900; font-size: 1.1rem; color: #eab308; letter-spacing: -0.02em; }
+    .nav-cta {
+      background: #eab308; color: #000;
+      padding: 0.5rem 1.25rem; border-radius: 6px;
+      font-weight: 700; font-size: 0.85rem; text-decoration: none;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #050505; border-top: 1px solid #111;
+      padding: 2rem 1.5rem; text-align: center;
+      color: #4b5563; font-size: 0.8rem;
+    }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(30px); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">NAMA SYARIKAT</div>
+    <a href="https://wa.me/60XXXXXXXXX?text=Saya%20ingin%20tahu%20lebih%20lanjut" 
+       class="nav-cta" target="_blank">Hubungi Kami</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-grid"></div>
+    <div style="position:relative; z-index:1; max-width:700px;">
+      <div class="badge" id="hero-badge">⚡ Perkhidmatan Profesional di Johor Bahru</div>
+      <h1 class="hero-title" id="hero-title">
+        Masalah <span>Aircond</span>?<br/>Kami Selesaikan.
+      </h1>
+      <p class="hero-sub" id="hero-sub">
+        Pasang, servis, dan baiki aircond untuk rumah dan pejabat anda. 
+        Panggil sekarang — kami sampai dalam masa 2 jam.
+      </p>
+      <div class="cta-row" id="hero-cta">
+        <a href="https://wa.me/60XXXXXXXXX?text=Saya%20nak%20tempah%20servis%20aircond" 
+           class="btn-primary" target="_blank">
+          📲 WhatsApp Sekarang
+        </a>
+        <a href="#services" class="btn-outline">Lihat Perkhidmatan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div style="max-width:800px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;">
+      <div class="stat-item reveal">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Pelanggan Berpuas Hati</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">8 Thn</div>
+        <div class="stat-label">Pengalaman</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num">2 Jam</div>
+        <div class="stat-label">Masa Respons</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services-bg" id="services">
+    <div style="max-width:900px; margin:0 auto;">
+      <div class="reveal">
+        <div class="section-label">Perkhidmatan Kami</div>
+        <h2 class="section-title">Semua Keperluan<br/>Aircond Anda</h2>
+        <p class="section-sub">Kami handle semua — dari pasang baru sampai servis berkala.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; margin-top:3rem;">
+        <div class="service-card reveal">
+          <div class="service-icon">❄️</div>
+          <div class="service-name">Pemasangan Baru</div>
+          <div class="service-desc">Pasang aircond rumah atau pejabat dengan cepat dan kemas. Semua jenis brand.</div>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🔧</div>
+          <div class="service-name">Servis & Cuci</div>
+          <div class="service-desc">Cuci menyeluruh, cek gas, dan pastikan aircond sejuk macam baru.</div>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🛠️</div>
+          <div class="service-name">Pembaikan</div>
+          <div class="service-desc">Aircond tak sejuk, bocor, atau bising? Kami diagnose dan baiki hari yang sama.</div>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">📋</div>
+          <div class="service-name">Kontrak Servis</div>
+          <div class="service-desc">Pakej servis tahunan untuk pejabat dan premis komersial. Harga khas.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section style="background:#0a0a0a;" id="about">
+    <div style="max-width:900px; margin:0 auto;">
+      <div class="reveal">
+        <div class="section-label">Kenapa Pilih Kami</div>
+        <h2 class="section-title">Bukan Sekadar<br/>Tukang Biasa</h2>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:2rem; margin-top:3rem;">
+        <div class="why-item reveal">
+          <div class="why-num">01</div>
+          <div>
+            <div class="why-title">Bertauliah & Berpengalaman</div>
+            <div class="why-desc">Semua teknisi kami berpengalaman lebih 5 tahun dan tahu handle semua brand.</div>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-num">02</div>
+          <div>
+            <div class="why-title">Harga Telus, Tiada Hidden Cost</div>
+            <div class="why-desc">Sebut harga percuma. Apa yang kami cakap, itu yang anda bayar.</div>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-num">03</div>
+          <div>
+            <div class="why-title">Respons Pantas</div>
+            <div class="why-desc">WhatsApp kami sekarang dan kami akan confirm dalam masa 15 minit.</div>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-num">04</div>
+          <div>
+            <div class="why-title">Jaminan Kerja</div>
+            <div class="why-desc">Semua kerja kami ada jaminan. Tak puas hati, kami datang balik percuma.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi-bg" id="testimonials">
+    <div style="max-width:900px; margin:0 auto;">
+      <div class="reveal">
+        <div class="section-label">Testimoni</div>
+        <h2 class="section-title">Apa Kata<br/>Pelanggan Kami</h2>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; margin-top:3rem;">
+        <div class="testi-card reveal">
+          <div class="stars">★★★★★</div>
+          <div class="testi-quote">"Aircond rumah saya dah lama tak sejuk. Panggil depa, dalam sejam dah siap. Harga pun berpatutan. Memang recommend!"</div>
+          <div class="testi-name">Puan Siti Rahmah</div>
+          <div class="testi-role">Pelanggan Perumahan, Johor Bahru</div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="stars">★★★★★</div>
+          <div class="testi-quote">"Pasang 6 unit aircond untuk pejabat. Kerja kemas, cepat, dan technician sopan. Dah jadi pelanggan tetap dah ni."</div>
+          <div class="testi-name">En. Hafizuddin</div>
+          <div class="testi-role">Pengurus, SME Johor Bahru</div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="stars">★★★★★</div>
+          <div class="testi-quote">"Aircond bocor malam-malam, WhatsApp depa, pagi dah ada orang datang. Servis memang tip top. Terima kasih!"</div>
+          <div class="testi-name">Cik Nurul Ain</div>
+          <div class="testi-role">Pelanggan Kediaman, Skudai</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="map-section" id="location">
+    <div style="max-width:900px; margin:0 auto;">
+      <div class="reveal">
+        <div class="section-label">Lokasi Kami</div>
+        <h2 class="section-title">Kami Ada<br/>Di Sini</h2>
+        <p class="section-sub">Meliputi kawasan Johor Bahru, Skudai, Kulai dan sekitarnya.</p>
+      </div>
+      <div class="map-wrap reveal" style="margin-top:2rem;">
+        <!-- GANTI SRC DENGAN EMBED GOOGLE MAPS SYARIKAT SEBENAR -->
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d255282.3586922442!2d103.5931!3d1.4927!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da10deadbeef00%3A0x0!2sJohor%20Bahru!5e0!3m2!1sen!2smy!4v1234567890"
+          allowfullscreen loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BOTTOM -->
+  <div class="cta-bottom">
+    <div class="reveal">
+      <h2>Masalah Aircond?<br/><span style="color:#eab308;">Hubungi Kami Sekarang.</span></h2>
+      <p style="margin-top:0.75rem;">Sebut harga percuma. Respons dalam 15 minit.</p>
+      <div style="margin-top:2rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <a href="https://wa.me/60XXXXXXXXX?text=Saya%20nak%20tanya%20pasal%20servis%20aircond" 
+           class="btn-primary" target="_blank">📲 WhatsApp Sekarang</a>
+        <a href="tel:+60XXXXXXXXX" class="btn-outline">📞 Telefon Terus</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2026 <strong style="color:#eab308;">Nama Syarikat Sdn Bhd</strong> — Johor Bahru, Malaysia</div>
+    <div style="margin-top:0.5rem;">Laman web dibina oleh <a href="#" style="color:#eab308; text-decoration:none;">NWW</a></div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/60XXXXXXXXX?text=Saya%20ingin%20tahu%20lebih%20lanjut" 
+     class="wa-float" target="_blank">
+    <div class="wa-pulse"></div>
+    <span style="position:relative; z-index:1;">💬</span>
+  </a>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero entrance
+    gsap.timeline()
+      .from("#hero-badge",  { opacity:0, y:20, duration:0.6, ease:"power2.out" })
+      .from("#hero-title",  { opacity:0, y:30, duration:0.7, ease:"power2.out" }, "-=0.3")
+      .from("#hero-sub",    { opacity:0, y:20, duration:0.6, ease:"power2.out" }, "-=0.3")
+      .from("#hero-cta",    { opacity:0, y:20, duration:0.6, ease:"power2.out" }, "-=0.2");
+
+    // Scroll reveals
+    gsap.utils.toArray(".reveal").forEach(el => {
+      gsap.to(el, {
+        opacity: 1, y: 0, duration: 0.7, ease: "power2.out",
+        scrollTrigger: {
+          trigger: el, start: "top 88%", toggleActions: "play none none none"
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+HTMLEOF
+echo "Done"
+
+Output
+Done
